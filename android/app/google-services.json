@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "737630766251",
+    "project_id": "billtrackr-mobile",
+    "storage_bucket": "billtrackr-mobile.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:737630766251:android:698d78b554f3bedfd223ee",
+        "android_client_info": {
+          "package_name": "com.mehul.billtrackr"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "737630766251-ik8ph0462k84nn3fb3ldqhs1bc2q49f5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mehul.billtrackr",
+            "certificate_hash": "be33a83ad36df3b60c0612043dbaf89e8491a218"
+          }
+        },
+        {
+          "client_id": "737630766251-ocsq0fielh2frpiuh7t0kaa0f4evgsdk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBogfqCrs57Z4fU9epb1kgQuz2-FA1H0iw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "737630766251-ocsq0fielh2frpiuh7t0kaa0f4evgsdk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "737630766251-7rfks9h74sm442022nn9sote8ovfbp35.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mehul.billtrackr"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
