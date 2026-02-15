@@ -25,10 +25,10 @@ class DashboardPage extends StatelessWidget {
               icon: const Icon(Icons.power_settings_new_outlined),
               onPressed: () async {
                 await AuthService().signOut();
-                if(!context.mounted) return;
+                if (!context.mounted) return;
                 Navigator.of(context).pushAndRemoveUntil(
                   MaterialPageRoute(builder: (_) => LoginPage()),
-                      (Route<dynamic> route) => false, // Remove all previous routes
+                  (Route<dynamic> route) => false, // Remove all previous routes
                 );
               },
             ),
@@ -40,9 +40,7 @@ class DashboardPage extends StatelessWidget {
           // Trigger reload from bloc
           context.read<CardBloc>().add(LoadCards());
           // Wait until the cards are loaded
-          await context.read<CardBloc>().stream.firstWhere(
-            (state) => state is! CardLoading,
-          ); // Wait until loading finishes
+          await context.read<CardBloc>().stream.firstWhere((state) => state is! CardLoading); // Wait until loading finishes
         },
         child: BlocBuilder<CardBloc, CardState>(
           builder: (context, state) {
@@ -53,15 +51,10 @@ class DashboardPage extends StatelessWidget {
               if (cards.isEmpty) return const Center(child: Text("No cards found"));
 
               // Sort by max days left to billing
-              final sorted = [...cards]
-                ..sort(
-                  (a, b) => b.daysLeftToBilling.compareTo(a.daysLeftToBilling),
-                );
+              final sorted = [...cards]..sort((a, b) => b.daysLeftToBilling.compareTo(a.daysLeftToBilling));
 
               // Maximum days left for reference in progress
-              final maxDaysLeft = sorted
-                  .map((c) => c.daysLeftToBilling)
-                  .reduce((a, b) => a > b ? a : b);
+              final maxDaysLeft = sorted.map((c) => c.daysLeftToBilling).reduce((a, b) => a > b ? a : b);
 
               // Recommended: all cards with max days left
               late final List<CardEntity> recommendedCards;
@@ -71,12 +64,8 @@ class DashboardPage extends StatelessWidget {
                 recommendedCards = sorted; // Only one card, make it recommended
                 restCards = []; // No rest cards
               } else {
-                recommendedCards = sorted
-                    .where((c) => c.daysLeftToBilling == maxDaysLeft)
-                    .toList();
-                restCards = sorted
-                    .where((c) => c.daysLeftToBilling < maxDaysLeft)
-                    .toList();
+                recommendedCards = sorted.where((c) => c.daysLeftToBilling == maxDaysLeft).toList();
+                restCards = sorted.where((c) => c.daysLeftToBilling < maxDaysLeft).toList();
               }
               return SingleChildScrollView(
                 physics: AlwaysScrollableScrollPhysics(),
@@ -89,40 +78,20 @@ class DashboardPage extends StatelessWidget {
 
                     // Recommended Cards
                     if (recommendedCards.isNotEmpty) ...[
-                      Text(
-                        "Recommended Cards",
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
+                      Text("Recommended Cards", style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: 12),
                       Column(
-                        children: recommendedCards
-                            .map(
-                              (card) => Padding(
-                                padding: const EdgeInsets.only(bottom: 16),
-                                child: _buildCreditCard(card),
-                              ),
-                            )
-                            .toList(),
+                        children: recommendedCards.map((card) => Padding(padding: const EdgeInsets.only(bottom: 16), child: _buildCreditCard(card))).toList(),
                       ),
                       const SizedBox(height: 20),
                     ],
 
                     // Rest Cards
                     if (restCards.isNotEmpty) ...[
-                      Text(
-                        "Other Cards",
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
+                      Text("Other Cards", style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: 12),
                       Column(
-                        children: restCards
-                            .map(
-                              (card) => Padding(
-                                padding: const EdgeInsets.only(bottom: 16),
-                                child: _buildCreditCard(card),
-                              ),
-                            )
-                            .toList(),
+                        children: restCards.map((card) => Padding(padding: const EdgeInsets.only(bottom: 16), child: _buildCreditCard(card))).toList(),
                       ),
                     ],
                   ],
@@ -144,18 +113,8 @@ class DashboardPage extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            gradient: const LinearGradient(
-              colors: [Color(0xFF1E1E2C), Color(0xFF2D2D44)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha((0.5 * 255).toInt()),
-                blurRadius: 8,
-                offset: const Offset(0, 4),
-              ),
-            ],
+            gradient: const LinearGradient(colors: [Color(0xFF1E1E2C), Color(0xFF2D2D44)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+            boxShadow: [BoxShadow(color: Colors.black.withAlpha((0.5 * 255).toInt()), blurRadius: 8, offset: const Offset(0, 4))],
           ),
           padding: const EdgeInsets.all(20),
           child: Row(
@@ -167,22 +126,9 @@ class DashboardPage extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    CircularProgressIndicator(
-                      value: card.progress,
-                      strokeWidth: 6,
-                      backgroundColor: Colors.grey[800],
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        Colors.greenAccent,
-                      ),
-                    ),
+                    CircularProgressIndicator(value: card.progress, strokeWidth: 6, backgroundColor: Colors.grey[800], valueColor: AlwaysStoppedAnimation<Color>(Colors.greenAccent)),
                     Center(
-                      child: Text(
-                        "${card.daysLeftToPayment} d",
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                        ),
-                      ),
+                      child: Text("${card.daysLeftToPayment} d", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                     ),
                   ],
                 ),
@@ -194,22 +140,10 @@ class DashboardPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "${card.bankName} •••• ${card.last4Digits}",
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    Text("${card.bankName} •••• ${card.last4Digits}", style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
-                    Text(
-                      "Credit Cycle: ${DateFormat('dd MMM').format(card.creditCycleStart)} - ${DateFormat('dd MMM yyyy').format(card.creditCycleEnd)}",
-                      style: const TextStyle(color: Colors.grey),
-                    ),
-                    Text(
-                      "Payment Due: ${DateFormat('dd MMM yyyy').format(card.paymentDueDate)}",
-                      style: const TextStyle(color: Colors.grey),
-                    ),
+                    Text("Credit Cycle: ${DateFormat('dd MMM').format(card.creditCycleStart)} - ${DateFormat('dd MMM yyyy').format(card.creditCycleEnd)}", style: const TextStyle(color: Colors.grey)),
+                    Text("Payment Due: ${DateFormat('dd MMM yyyy').format(card.paymentDueDate)}", style: const TextStyle(color: Colors.grey)),
                   ],
                 ),
               ),
@@ -220,21 +154,14 @@ class DashboardPage extends StatelessWidget {
         // Optional User Label
         if (card.user != null && card.user!.isNotEmpty)
           Positioned(
-            top: 8,
+            bottom: 8,
             right: 8,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.blueAccent,
-                borderRadius: BorderRadius.circular(12),
-              ),
+              decoration: BoxDecoration(color: Colors.blueAccent, borderRadius: BorderRadius.circular(12)),
               child: Text(
                 card.user!,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
               ),
             ),
           ),

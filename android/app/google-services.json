@@ -14,11 +14,27 @@
       },
       "oauth_client": [
         {
+          "client_id": "737630766251-7dl2a3uefgoonuqiianq5pil0pn7qrmt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mehul.billtrackr",
+            "certificate_hash": "abc7bb1ca19c03501a9a824cd717b0c4aa0a90de"
+          }
+        },
+        {
           "client_id": "737630766251-ik8ph0462k84nn3fb3ldqhs1bc2q49f5.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.mehul.billtrackr",
             "certificate_hash": "be33a83ad36df3b60c0612043dbaf89e8491a218"
+          }
+        },
+        {
+          "client_id": "737630766251-p51o570ktmon1rr2fglj3v4bgcd26oge.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mehul.billtrackr",
+            "certificate_hash": "646157a6eb1ff18267656ed9d70a8069934ce280"
           }
         },
         {

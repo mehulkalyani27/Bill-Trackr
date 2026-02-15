@@ -7,9 +7,7 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
   // Google Sign-In instance
-  final GoogleSignIn _googleSignIn = GoogleSignIn(
-    scopes: ['email']
-  );
+  final GoogleSignIn _googleSignIn = GoogleSignIn(scopes: ['email']);
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
@@ -24,14 +22,10 @@ class AuthService {
       final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
 
       // Create a credential for Firebase
-      final credential = GoogleAuthProvider.credential(
-        idToken: googleAuth.idToken,
-        accessToken: googleAuth.idToken,
-      );
+      final credential = GoogleAuthProvider.credential(idToken: googleAuth.idToken, accessToken: googleAuth.accessToken);
 
       // Sign in to Firebase with the credential
-      final UserCredential userCredential =
-      await _auth.signInWithCredential(credential);
+      final UserCredential userCredential = await _auth.signInWithCredential(credential);
 
       return userCredential.user;
     } catch (e) {
@@ -48,5 +42,4 @@ class AuthService {
 
   /// Get the current signed-in user
   User? get currentUser => _auth.currentUser;
-
 }
